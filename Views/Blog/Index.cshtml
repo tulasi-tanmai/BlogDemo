@@ -1,0 +1,26 @@
+﻿
+
+@model List<BlogPost>
+
+<h2>Blog List</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Content</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var pt in Model)
+        {
+            <tr>
+                <td>@pt.Title</td>
+                <td>@pt.Content</td>
+                <td>
+                    <a href="@Url.Action("Details", "BlogPost", new { slug = pt.Slug })">View Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
